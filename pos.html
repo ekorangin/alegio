@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alegio POS & Inventory Hub — Offline-First Cashier App</title>
+  <link rel="stylesheet" href="pos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="pos-layout">
+    <!-- Left Panel: Product Catalog -->
+    <main class="catalog-section">
+      <header class="pos-header">
+        <div class="pos-brand">
+          <span class="logo-icon">🛒</span>
+          <div>
+            <h1>Alegio POS Hub</h1>
+            <p class="sub">Offline-First Cashier & Real-Time Inventory</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="pos-status" class="status-badge status-online">Online (Real-Time Sync Active)</span>
+          <button id="toggle-pos-net" class="btn btn-sm btn-outline">🌐 Simulate Offline Mode</button>
+          <a href="/nexus.html" class="btn btn-sm btn-secondary">📊 Task App</a>
+        </div>
+      </header>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs">
+        <button class="cat-tab active" data-cat="all">All Products</button>
+        <button class="cat-tab" data-cat="coffee">Coffee & Beverages</button>
+        <button class="cat-tab" data-cat="food">Food & Pastries</button>
+        <button class="cat-tab" data-cat="merch">Merchandise</button>
+      </div>
+
+      <!-- Product Items Grid -->
+      <div id="product-grid" class="product-grid">
+        <!-- Dynamically rendered via Alegio signals -->
+      </div>
+    </main>
+
+    <!-- Right Panel: Shopping Cart & Checkout -->
+    <aside class="cart-section">
+      <div class="cart-header">
+        <h2>Shopping Cart</h2>
+        <span class="cart-count-badge" id="cart-item-count">0 items</span>
+      </div>
+
+      <div class="cart-items" id="cart-items-list">
+        <!-- Rendered items -->
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="subtotal-val">$ 0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Tax (10%)</span>
+          <strong id="tax-val">$ 0.00</strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total Payable</span>
+          <strong id="total-val" class="gradient-text">$ 0.00</strong>
+        </div>
+
+        <button id="checkout-btn" class="btn btn-primary btn-block btn-lg" disabled>
+          💳 Pay & Print Receipt
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receipt-modal" class="modal">
+    <div class="modal-content">
+      <div class="receipt-header">
+        <h3>🧾 POS Transaction Receipt</h3>
+        <p>Powered by Alegio.js <code>liveSignal</code></p>
+      </div>
+      <div id="receipt-body" class="receipt-body"></div>
+      <div class="receipt-footer">
+        <button id="close-receipt" class="btn btn-primary btn-block">Done / New Transaction</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="pos.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alegio Nexus — Real-Time Collaborative Workspace</title>
+  <link rel="stylesheet" href="nexus.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="nexus-app" class="nexus-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">Alegio <span class="highlight">Nexus</span></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-tab="kanban">
+          <span class="icon">📊</span> Task Workspace
+        </button>
+        <button class="menu-item" data-tab="analytics">
+          <span class="icon">📈</span> Live Metrics
+        </button>
+        <button class="menu-item" data-tab="settings">
+          <span class="icon">⚙️</span> Local-First Sync
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-badge">
+          <span class="pulse-green"></span>
+          <span>Alegio.js Engine Active</span>
+        </div>
+        <a href="/docs.html" class="docs-link">📖 View Framework Docs</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="page-title">Task Workspace</h1>
+          <p class="topbar-sub">Powered by Alegio.js <code>liveSignal</code> & Zero-VDOM Engine</p>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="sync-status" class="badge badge-online">Online (SSE Synced)</span>
+          <button id="toggle-network-btn" class="btn btn-secondary btn-sm">🌐 Simulate Offline Mode</button>
+        </div>
+      </header>
+
+      <!-- View 1: Kanban Task Board -->
+      <section id="view-kanban" class="view-panel active">
+        <!-- New Task Bar -->
+        <div class="card create-card">
+          <form id="nexus-form" class="create-form">
+            <input type="text" id="task-title" placeholder="Add new project or task..." required autocomplete="off">
+            <select id="task-priority">
+              <option value="High">Priority: High 🔴</option>
+              <option value="Medium" selected>Priority: Medium 🟡</option>
+              <option value="Low">Priority: Low 🟢</option>
+            </select>
+            <button type="submit" class="btn btn-primary">+ Create Task</button>
+          </form>
+        </div>
+
+        <!-- Kanban Columns Grid -->
+        <div class="kanban-grid">
+          <!-- Column 1: To Do -->
+          <div class="kanban-col">
+            <div class="col-header col-todo">
+              <h3>📝 To Do</h3>
+              <span class="col-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="list-todo"></div>
+          </div>
+
+          <!-- Column 2: In Progress -->
+          <div class="kanban-col">
+            <div class="col-header col-progress">
+              <h3>⚡ In Progress</h3>
+              <span class="col-count" id="count-progress">0</span>
+            </div>
+            <div class="task-list" id="list-progress"></div>
+          </div>
+
+          <!-- Column 3: Completed -->
+          <div class="kanban-col">
+            <div class="col-header col-done">
+              <h3>✅ Completed</h3>
+              <span class="col-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="list-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Analytics & Performance Metrics -->
+      <section id="view-analytics" class="view-panel">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Resumable Boot Time</span>
+            <span class="metric-val text-emerald" id="metric-boot">0.32 ms</span>
+            <span class="metric-sub">Zero Hydration Overhead</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Targeted DOM Mutations</span>
+            <span class="metric-val text-cyan" id="metric-dom">0</span>
+            <span class="metric-sub">Direct Signal Binding</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Total Signal Mutators</span>
+            <span class="metric-val text-purple" id="metric-signals">0</span>
+            <span class="metric-sub">Active liveSignal Registries</span>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h3>🔍 Live DevTools Telemetry Log</h3>
+          <div class="console-box">
+            <pre id="nexus-logs" class="log-stream"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="nexus.js"></script>
+</body>
+</html>

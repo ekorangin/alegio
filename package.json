@@ -1,0 +1,38 @@
+{
+  "name": "alegio",
+  "version": "0.1.0-alpha.1",
+  "description": "The Boundaryless, Local-First, Resumable Web Framework",
+  "type": "module",
+  "main": "./alegio.js",
+  "module": "./alegio.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./alegio.js",
+      "types": "./index.d.ts"
+    },
+    "./jsx-runtime": {
+      "import": "./jsx-runtime.js",
+      "types": "./jsx-runtime.d.ts"
+    }
+  },
+  "bin": {
+    "create-alegio-app": "./create-alegio-app.js"
+  },
+  "scripts": {
+    "test": "node test_alegio.js",
+    "start": "python -m http.server 8085"
+  },
+  "keywords": [
+    "framework",
+    "web",
+    "signals",
+    "resumability",
+    "local-first",
+    "crdt",
+    "zero-vdom",
+    "alegio"
+  ],
+  "author": "Alegio.js Team",
+  "license": "MIT"
+}

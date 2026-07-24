@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alegio.js — Next-Gen Web Framework MVP Showcase</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Header Hero -->
+    <header class="hero">
+      <div class="logo-badge">
+        <span class="pulse-dot"></span>
+        <span>Alegio.js Engine v0.1.0-MVP</span>
+      </div>
+      <h1>Boundaryless Web Framework <br><span class="gradient-text">Boundaryless & Local-First</span></h1>
+      <p class="subtitle">
+        Eliminating the boundaries between Server vs Client, removing Hydration CPU Overhead, and integrating Database Reactivity to DOM in Real-Time.
+      </p>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Main Interactive App Container -->
+      <section class="card app-card">
+        <div class="card-header">
+          <h2>⚡ Interactive LiveSignal Todo App</h2>
+          <span class="badge badge-success" id="connection-status">Online (Local-First Sync Active)</span>
+        </div>
+
+        <form id="todo-form" class="todo-form">
+          <input type="text" id="todo-input" placeholder="Add new task (e.g., Build compiler architecture)..." required autocomplete="off">
+          <button type="submit" class="btn btn-primary">+ Add Task</button>
+        </form>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All (<span data-c-text="totalCount">0</span>)</button>
+          <button class="filter-btn" data-filter="active">Active (<span data-c-text="activeCount">0</span>)</button>
+          <button class="filter-btn" data-filter="completed">Completed (<span data-c-text="completedCount">0</span>)</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list">
+          <!-- Items render dynamically via fine-grained Alegio signals without VDOM -->
+        </ul>
+
+        <div class="app-footer">
+          <button id="toggle-offline-btn" class="btn btn-secondary btn-sm">🌐 Simulate Offline Mode</button>
+          <button id="clear-completed-btn" class="btn btn-danger-outline btn-sm">Clear Completed</button>
+        </div>
+      </section>
+
+      <!-- Alegio DevTools Inspector Panel -->
+      <section class="card devtools-card">
+        <div class="card-header">
+          <h2>🔍 Alegio Engine Telemetry</h2>
+          <span class="badge badge-purple">Live DevTools</span>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="stat-box">
+            <span class="stat-label">Hydration Time</span>
+            <span class="stat-value text-emerald" id="stat-hydration">0.3 ms</span>
+            <span class="stat-sub">Native Resumability (Zero VDOM)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DOM Re-renders</span>
+            <span class="stat-value text-cyan" id="stat-rerenders">0</span>
+            <span class="stat-sub">Targeted Node Mutations</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">IndexedDB State Sync</span>
+            <span class="stat-value text-amber" id="stat-sync">Synced</span>
+            <span class="stat-sub">Optimistic CRDT Buffer</span>
+          </div>
+        </div>
+
+        <div class="log-container">
+          <div class="log-header">
+            <span>Server-Client Bridge Log Event Stream</span>
+            <button id="clear-logs" class="btn-text">Clear</button>
+          </div>
+          <pre id="event-logs" class="log-console"></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Feature Architecture Matrix -->
+    <section class="features-section">
+      <h3>Why is Alegio.js Different From Other Frameworks?</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h4>Zero Hydration (Resumability)</h4>
+          <p>Server-rendered HTML arrives ready to go. Browser attaches event listeners lazily without re-executing component trees.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h4>Full-Stack LiveSignal</h4>
+          <p>`liveSignal` state binds automatically to DB & UI. Client changes trigger instant optimistic updates & background sync.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h4>Auto Security Tiering</h4>
+          <p>Compiler automatically isolates server secret code (DB queries/secrets) from client code without needing `'use client'` pragmas.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📶</div>
+          <h4>Native Offline & CRDT</h4>
+          <p>Applications work 100% offline via LocalStorage/IndexedDB and reconcile data deltas when reconnected.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
